@@ -166,7 +166,7 @@ export default function ReportsPage() {
                     <div
                       key={item.id}
                       style={{ animationDelay: `${i * 40}ms` }}
-                      className="table-row row-in px-6 py-4 flex items-center justify-between gap-4"
+                      className="hover-row row-in px-6 py-4 flex items-center justify-between gap-4"
                     >
                       <span className={getBadgeClass(item.time_slot)}>{item.time_slot}</span>
                       <span className="font-heading text-base font-semibold text-slate-900 tabular-nums">

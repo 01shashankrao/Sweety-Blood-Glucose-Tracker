@@ -144,7 +144,7 @@ export default function ReadingsPage() {
                     <tr
                       key={reading.id}
                       style={{ animationDelay: `${Math.min(index * 30, 240)}ms` }}
-                      className={`table-row ${removingId === reading.id ? 'row-out' : 'row-in'}`}
+                      className={`hover-row ${removingId === reading.id ? 'row-out' : 'row-in'}`}
                     >
                       <td className="px-6 py-4 text-sm text-slate-900 tabular-nums whitespace-nowrap">
                         {formatDisplayDate(reading.date)}

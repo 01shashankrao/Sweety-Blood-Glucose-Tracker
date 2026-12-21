@@ -295,11 +295,11 @@ select.input-box:focus {
   pointer-events: none;
 }
 
-.table-row {
+.hover-row {
   transition: background-color 0.16s ease;
 }
 
-.table-row:hover {
+.hover-row:hover {
   background: rgba(255, 255, 255, 0.48);
 }
 
