@@ -1,10 +1,10 @@
-export default function AuroraBackground() {
+export default function BackgroundBlobs() {
   return (
-    <div className="aurora-canvas" aria-hidden="true">
-      <div className="aurora-orb aurora-orb-1" />
-      <div className="aurora-orb aurora-orb-2" />
-      <div className="aurora-orb aurora-orb-3" />
-      <div className="aurora-orb aurora-orb-4" />
+    <div className="bg-blobs" aria-hidden="true">
+      <div className="blob blob-1" />
+      <div className="blob blob-2" />
+      <div className="blob blob-3" />
+      <div className="blob blob-4" />
     </div>
   );
 }

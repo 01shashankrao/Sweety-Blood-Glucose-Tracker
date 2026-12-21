@@ -1,48 +1,30 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 
-export default function AnimatedNumber({ value, decimals = 0, duration = 480 }) {
-  const [displayValue, setDisplayValue] = useState(value ?? 0);
-  const prevRef = useRef(0);
+export default function CountUp({ value, decimals = 0, duration = 450 }) {
+  const [display, setDisplay] = useState(0);
 
   useEffect(() => {
     const target = Number(value);
     if (!Number.isFinite(target)) {
-      setDisplayValue(0);
+      setDisplay(0);
       return;
     }
 
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReduced) {
-      prevRef.current = target;
-      setDisplayValue(target);
-      return;
-    }
-
-    const start = prevRef.current;
     const startTime = performance.now();
     let frameId;
 
-    function tick(now) {
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      // easeOutExpo feel
-      const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
-      const next = start + (target - start) * eased;
-      setDisplayValue(next);
+    function update(now) {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplay(target * eased);
       if (progress < 1) {
-        frameId = requestAnimationFrame(tick);
-      } else {
-        prevRef.current = target;
+        frameId = requestAnimationFrame(update);
       }
     }
 
-    frameId = requestAnimationFrame(tick);
+    frameId = requestAnimationFrame(update);
     return () => cancelAnimationFrame(frameId);
   }, [value, duration]);
 
-  return <>{Number(displayValue).toFixed(decimals)}</>;
+  return <>{display.toFixed(decimals)}</>;
 }

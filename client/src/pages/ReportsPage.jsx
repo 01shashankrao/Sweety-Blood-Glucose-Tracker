@@ -2,12 +2,12 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { apiRequest } from '../api';
 import Navbar from '../components/Navbar';
-import AnimatedNumber from '../components/AnimatedNumber';
+import CountUp from '../components/AnimatedNumber';
 import {
   getTodayDateString,
   formatDisplayDate,
   formatDateRange,
-  getSlotChipClass,
+  getBadgeClass,
 } from '../utils/dateHelpers';
 
 const TABS = [
@@ -16,11 +16,11 @@ const TABS = [
   { key: 'monthly', label: 'Monthly' },
 ];
 
-const STAT_META = [
-  { key: 'highest', label: 'Highest (mg/dl)', icon: 'trending_up', decimals: 0, tint: 'text-rose-600 bg-rose-500/10 border-rose-500/20' },
-  { key: 'lowest', label: 'Lowest (mg/dl)', icon: 'trending_down', decimals: 0, tint: 'text-sky-700 bg-sky-500/10 border-sky-500/20' },
-  { key: 'average', label: 'Average (mg/dl)', icon: 'analytics', decimals: 1, tint: 'text-teal-700 bg-teal-500/10 border-teal-500/20' },
-  { key: 'count', label: 'Total Readings', icon: 'fact_check', decimals: 0, tint: 'text-indigo-700 bg-indigo-500/10 border-indigo-500/20' },
+const CARDS = [
+  { key: 'highest', label: 'Highest (mg/dl)', icon: 'trending_up', decimals: 0, color: 'text-rose-600 bg-rose-500/10 border-rose-500/20' },
+  { key: 'lowest', label: 'Lowest (mg/dl)', icon: 'trending_down', decimals: 0, color: 'text-sky-700 bg-sky-500/10 border-sky-500/20' },
+  { key: 'average', label: 'Average (mg/dl)', icon: 'analytics', decimals: 1, color: 'text-teal-700 bg-teal-500/10 border-teal-500/20' },
+  { key: 'count', label: 'Total Readings', icon: 'fact_check', decimals: 0, color: 'text-indigo-700 bg-indigo-500/10 border-indigo-500/20' },
 ];
 
 export default function ReportsPage() {
@@ -33,6 +33,7 @@ export default function ReportsPage() {
 
   useEffect(() => {
     let cancelled = false;
+
     async function loadReport() {
       try {
         setLoading(true);
@@ -47,187 +48,153 @@ export default function ReportsPage() {
         if (!cancelled) setLoading(false);
       }
     }
+
     loadReport();
     return () => {
       cancelled = true;
     };
   }, [selectedDate]);
 
-  const currentSection = report ? report[activeTab] : null;
-  const stats = currentSection?.stats;
+  const current = report ? report[activeTab] : null;
+  const stats = current?.stats;
   const hasReadings = stats && stats.count > 0;
-  const activeTabIndex = Math.max(0, TABS.findIndex((t) => t.key === activeTab));
+  const tabIndex = Math.max(0, TABS.findIndex((t) => t.key === activeTab));
 
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
 
-      <main className="flex-1 w-full max-w-5xl mx-auto px-gutter-lg sm:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg">
-        <div className="animate-rise flex flex-wrap items-center justify-between gap-gutter-md">
-          <div className="flex flex-col gap-0.5">
-            <h1 className="font-headline text-headline-lg text-light-on-surface">Reports</h1>
-            <p className="font-body text-body-sm text-light-on-surface-muted">
-              Track daily, month-to-date, and previous-month glucose trends.
-            </p>
-          </div>
+      <main className="flex-1 w-full max-w-5xl mx-auto px-6 py-8 flex flex-col gap-6">
+        <div className="fade-in">
+          <h1 className="font-heading text-2xl font-bold text-slate-900">Reports</h1>
+          <p className="text-sm text-slate-600">
+            Track daily, month-to-date, and previous-month glucose trends.
+          </p>
         </div>
 
-        <section aria-label="Report controls" className="animate-rise flex flex-col gap-gutter-sm" style={{ animationDelay: '50ms' }}>
-          <div className="flex flex-wrap items-end justify-between gap-gutter-md">
-            <label className="flex flex-col gap-gutter-xs">
-              <span className="font-label text-label-md text-light-on-surface">Select Date</span>
+        <section className="fade-in flex flex-col gap-3">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <label className="flex flex-col gap-1">
+              <span className="text-sm font-semibold text-slate-800">Select Date</span>
               <input
                 type="date"
                 max={today}
                 value={selectedDate}
                 onChange={(e) => setSelectedDate(e.target.value)}
-                className="glass-input rounded px-3.5 py-2 font-body text-body-md text-light-on-surface tabular-nums"
+                className="input-box rounded-xl px-3.5 py-2 text-sm text-slate-900 tabular-nums"
               />
             </label>
 
-            <div
-              role="tablist"
-              aria-label="Report period"
-              className="glass-segmented grid-cols-3 p-1 rounded"
-            >
+            <div role="tablist" className="tab-group grid-cols-3 p-1 rounded-xl">
               <span
-                aria-hidden="true"
-                className="glass-segmented-indicator"
+                className="tab-slider"
                 style={{
                   width: 'calc(33.3333% - 2.6667px)',
-                  transform: `translateX(${activeTabIndex * 100}%)`,
+                  transform: `translateX(${tabIndex * 100}%)`,
                 }}
               />
-              {TABS.map((tab) => {
-                const isSelected = activeTab === tab.key;
-                return (
-                  <button
-                    key={tab.key}
-                    type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    onClick={() => setActiveTab(tab.key)}
-                    className={`relative z-10 px-gutter-md py-1.5 rounded-sm font-label text-label-md whitespace-nowrap transition-colors duration-state-change ease-state-change ${
-                      isSelected
-                        ? 'text-teal-900'
-                        : 'text-light-on-surface-muted hover:text-light-on-surface'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
+              {TABS.map((tab) => (
+                <button
+                  key={tab.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === tab.key}
+                  onClick={() => setActiveTab(tab.key)}
+                  className={`relative z-10 px-4 py-1.5 rounded-lg text-sm font-semibold whitespace-nowrap ${
+                    activeTab === tab.key ? 'text-teal-900' : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
             </div>
           </div>
 
-          {currentSection && (
-            <div className="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-white/50 border border-white/80 font-label text-label-sm text-light-on-surface-muted">
-              <span className="material-symbols-outlined text-body-md text-teal-700" aria-hidden="true">
-                calendar_today
-              </span>
-              <span>{formatDateRange(currentSection.startDate, currentSection.endDate)}</span>
+          {current && (
+            <div className="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-white/55 border border-white/80 text-xs font-semibold text-slate-600">
+              <span className="material-symbols-outlined text-sm text-teal-700">calendar_today</span>
+              <span>{formatDateRange(current.startDate, current.endDate)}</span>
             </div>
           )}
         </section>
 
         {error && (
-          <div
-            key={error}
-            role="alert"
-            className="glass-alert-error flex items-center gap-gutter-sm rounded px-3.5 py-2.5 text-light-error"
-          >
-            <span className="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">
-              error_outline
-            </span>
-            <p className="font-body text-body-sm text-light-error">{error}</p>
+          <div key={error} role="alert" className="alert-error flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-red-600">
+            <span className="material-symbols-outlined text-base shrink-0">error_outline</span>
+            <p className="text-sm">{error}</p>
           </div>
         )}
 
         {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md" aria-busy="true" aria-label="Loading report">
-            {[0, 1, 2, 3].map((idx) => (
-              <div key={idx} className="glass-panel rounded-md p-gutter-lg flex flex-col gap-3">
-                <div className="glass-skeleton h-4 w-24 rounded" />
-                <div className="glass-skeleton h-9 w-20 rounded" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[0, 1, 2, 3].map((i) => (
+              <div key={i} className="card rounded-2xl p-6 flex flex-col gap-3">
+                <div className="skeleton h-4 w-24 rounded" />
+                <div className="skeleton h-9 w-20 rounded" />
               </div>
             ))}
           </div>
         ) : hasReadings ? (
-          <div key={`${activeTab}-${selectedDate}`} className="animate-tab-pop flex flex-col gap-gutter-lg">
-            <section
-              aria-label="Summary statistics"
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch"
-            >
-              {STAT_META.map((item, idx) => (
-                <article
-                  key={item.key}
-                  style={{ animationDelay: `${idx * 55}ms` }}
-                  className="glass-stat-card animate-rise h-full rounded-md p-gutter-lg flex flex-col gap-gutter-sm"
+          <div key={`${activeTab}-${selectedDate}`} className="fade-in flex flex-col gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {CARDS.map((card, i) => (
+                <div
+                  key={card.key}
+                  style={{ animationDelay: `${i * 50}ms` }}
+                  className="stat-card fade-in rounded-2xl p-6 flex flex-col gap-2"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <p className="font-label text-label-md text-light-on-surface-muted">{item.label}</p>
-                    <span className={`w-8 h-8 rounded-sm border flex items-center justify-center shrink-0 ${item.tint}`}>
-                      <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                        {item.icon}
-                      </span>
+                    <p className="text-sm font-semibold text-slate-600">{card.label}</p>
+                    <span className={`w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 ${card.color}`}>
+                      <span className="material-symbols-outlined text-base">{card.icon}</span>
                     </span>
                   </div>
-                  <p className="font-stat text-stat-value text-light-on-surface tabular-nums">
-                    <AnimatedNumber value={stats[item.key]} decimals={item.decimals} />
+                  <p className="font-heading text-3xl font-bold text-slate-900 tabular-nums">
+                    <CountUp value={stats[card.key]} decimals={card.decimals} />
                   </p>
-                </article>
+                </div>
               ))}
-            </section>
+            </div>
 
-            {activeTab === 'daily' && currentSection.readings?.length > 0 && (
-              <section aria-labelledby="daily-list-heading" className="animate-rise flex flex-col gap-gutter-sm" style={{ animationDelay: '180ms' }}>
-                <h2 id="daily-list-heading" className="font-headline text-title-md text-light-on-surface">
+            {activeTab === 'daily' && current.readings?.length > 0 && (
+              <div className="flex flex-col gap-2">
+                <h2 className="font-heading text-base font-semibold text-slate-900">
                   Readings on {formatDisplayDate(selectedDate)}
                 </h2>
-                <div className="glass-panel rounded-md divide-y divide-slate-900/5 overflow-hidden">
-                  {currentSection.readings.map((item, idx) => (
+                <div className="card rounded-2xl divide-y divide-slate-900/5 overflow-hidden">
+                  {current.readings.map((item, i) => (
                     <div
                       key={item.id}
-                      style={{ animationDelay: `${200 + idx * 45}ms` }}
-                      className="glass-row animate-row-in px-gutter-lg py-4 flex items-center justify-between gap-gutter-md"
+                      style={{ animationDelay: `${i * 40}ms` }}
+                      className="table-row row-in px-6 py-4 flex items-center justify-between gap-4"
                     >
-                      <span className={getSlotChipClass(item.time_slot)}>
-                        {item.time_slot}
-                      </span>
-                      <span className="font-title text-title-md text-light-on-surface tabular-nums">
+                      <span className={getBadgeClass(item.time_slot)}>{item.time_slot}</span>
+                      <span className="font-heading text-base font-semibold text-slate-900 tabular-nums">
                         {item.value}{' '}
-                        <span className="font-body text-body-sm text-light-on-surface-muted font-normal">
-                          mg/dl
-                        </span>
+                        <span className="font-body text-xs font-normal text-slate-500">mg/dl</span>
                       </span>
                     </div>
                   ))}
                 </div>
-              </section>
+              </div>
             )}
           </div>
         ) : (
-          <section aria-label="No readings recorded" className="animate-tab-pop">
-            <article className="glass-panel rounded-md px-gutter-xl py-section flex flex-col items-center text-center gap-gutter-md">
-              <div className="w-14 h-14 rounded-full bg-teal-tint border border-teal-tint-border flex items-center justify-center text-crisp-teal shadow-sm">
-                <span className="material-symbols-outlined text-headline-lg" aria-hidden="true">
-                  monitoring
-                </span>
-              </div>
-              <p className="font-body text-body-md text-light-on-surface-muted max-w-prose">
-                No readings recorded for this period. Add a reading to see your stats.
-              </p>
-              <Link
-                to="/readings"
-                className="glass-btn-primary inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crisp-teal"
-              >
-                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                  add
-                </span>
-                <span>Add Reading</span>
-              </Link>
-            </article>
-          </section>
+          <div className="card fade-in rounded-2xl px-8 py-12 flex flex-col items-center text-center gap-4">
+            <div className="w-14 h-14 rounded-full bg-teal-100/70 border border-teal-500/20 flex items-center justify-center text-teal-600">
+              <span className="material-symbols-outlined text-3xl">monitoring</span>
+            </div>
+            <p className="text-sm text-slate-600">
+              No readings recorded for this period. Add a reading to see your stats.
+            </p>
+            <Link
+              to="/readings"
+              className="btn-primary inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold"
+            >
+              <span className="material-symbols-outlined text-base">add</span>
+              <span>Add Reading</span>
+            </Link>
+          </div>
         )}
       </main>
     </div>

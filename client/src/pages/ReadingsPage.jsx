@@ -2,39 +2,39 @@ import { useEffect, useState } from 'react';
 import { apiRequest } from '../api';
 import Navbar from '../components/Navbar';
 import ReadingForm from '../components/ReadingForm';
-import { formatDisplayDate, getSlotChipClass } from '../utils/dateHelpers';
+import { formatDisplayDate, getBadgeClass } from '../utils/dateHelpers';
 
 export default function ReadingsPage() {
   const [readings, setReadings] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [pageError, setPageError] = useState('');
+  const [error, setError] = useState('');
   const [showForm, setShowForm] = useState(false);
   const [editingReading, setEditingReading] = useState(null);
-  const [deletingIds, setDeletingIds] = useState(() => new Set());
+  const [removingId, setRemovingId] = useState(null);
 
-  async function fetchReadings() {
+  async function loadReadings() {
     try {
       setLoading(true);
       const data = await apiRequest('/readings');
       setReadings(data.readings || []);
-      setPageError('');
+      setError('');
     } catch (err) {
-      setPageError(err.message);
+      setError(err.message);
     } finally {
       setLoading(false);
     }
   }
 
   useEffect(() => {
-    fetchReadings();
+    loadReadings();
   }, []);
 
-  function handleOpenAdd() {
+  function openAddForm() {
     setEditingReading(null);
     setShowForm(true);
   }
 
-  function handleOpenEdit(reading) {
+  function openEditForm(reading) {
     setEditingReading(reading);
     setShowForm(true);
   }
@@ -53,23 +53,19 @@ export default function ReadingsPage() {
     }
     setShowForm(false);
     setEditingReading(null);
-    await fetchReadings();
+    await loadReadings();
   }
 
   async function handleDelete(id) {
     try {
       await apiRequest(`/readings/${id}`, { method: 'DELETE' });
-      setDeletingIds((prev) => new Set(prev).add(id));
+      setRemovingId(id);
       setTimeout(() => {
         setReadings((prev) => prev.filter((item) => item.id !== id));
-        setDeletingIds((prev) => {
-          const next = new Set(prev);
-          next.delete(id);
-          return next;
-        });
+        setRemovingId(null);
       }, 220);
     } catch (err) {
-      setPageError(err.message);
+      setError(err.message);
     }
   }
 
@@ -77,29 +73,27 @@ export default function ReadingsPage() {
     <div className="min-h-screen flex flex-col">
       <Navbar />
 
-      <main className="flex-1 w-full max-w-5xl mx-auto px-gutter-lg sm:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg">
-        <div className="animate-rise flex flex-wrap items-center justify-between gap-gutter-md">
-          <div className="flex flex-col gap-0.5">
-            <h1 className="font-headline text-headline-lg text-light-on-surface">My Readings</h1>
-            <p className="font-body text-body-sm text-light-on-surface-muted">
+      <main className="flex-1 w-full max-w-5xl mx-auto px-6 py-8 flex flex-col gap-6">
+        <div className="fade-in flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 className="font-heading text-2xl font-bold text-slate-900">My Readings</h1>
+            <p className="text-sm text-slate-600">
               Log up to 4 glucose checks per day across each meal window.
             </p>
           </div>
           <button
             type="button"
-            onClick={handleOpenAdd}
-            className="glass-btn-primary inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crisp-teal"
+            onClick={openAddForm}
+            className="btn-primary inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold"
           >
-            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-              add
-            </span>
+            <span className="material-symbols-outlined text-base">add</span>
             <span>Add Reading</span>
           </button>
         </div>
 
         {showForm && (
           <ReadingForm
-            key={editingReading ? `edit-${editingReading.id}` : 'add'}
+            key={editingReading ? editingReading.id : 'new'}
             editingReading={editingReading}
             existingReadings={readings}
             onSave={handleSave}
@@ -110,101 +104,81 @@ export default function ReadingsPage() {
           />
         )}
 
-        {pageError && (
-          <div
-            key={pageError}
-            role="alert"
-            className="glass-alert-error flex items-center gap-gutter-sm rounded px-3.5 py-2.5 text-light-error"
-          >
-            <span className="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">
-              error_outline
-            </span>
-            <p className="font-body text-body-sm text-light-error">{pageError}</p>
+        {error && (
+          <div key={error} role="alert" className="alert-error flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-red-600">
+            <span className="material-symbols-outlined text-base shrink-0">error_outline</span>
+            <p className="text-sm">{error}</p>
           </div>
         )}
 
-        <section aria-label="Recorded readings" className="animate-rise" style={{ animationDelay: '70ms' }}>
+        <section className="fade-in">
           {loading ? (
-            <div className="glass-panel rounded-md p-gutter-lg flex flex-col gap-3" aria-busy="true" aria-label="Loading readings">
-              {[0, 1, 2, 3].map((row) => (
-                <div key={row} className="glass-skeleton h-12 w-full rounded" />
-              ))}
+            <div className="card rounded-2xl p-6 flex flex-col gap-3">
+              <div className="skeleton h-12 rounded-xl" />
+              <div className="skeleton h-12 rounded-xl" />
+              <div className="skeleton h-12 rounded-xl" />
+              <div className="skeleton h-12 rounded-xl" />
             </div>
           ) : readings.length === 0 ? (
-            <article className="glass-panel rounded-md px-gutter-xl py-section flex flex-col items-center text-center gap-gutter-md">
-              <div className="w-14 h-14 rounded-full bg-teal-tint border border-teal-tint-border flex items-center justify-center text-crisp-teal shadow-sm">
-                <span className="material-symbols-outlined text-headline-lg" aria-hidden="true">
-                  water_drop
-                </span>
+            <div className="card rounded-2xl px-8 py-12 flex flex-col items-center text-center gap-4">
+              <div className="w-14 h-14 rounded-full bg-teal-100/70 border border-teal-500/20 flex items-center justify-center text-teal-600">
+                <span className="material-symbols-outlined text-3xl">water_drop</span>
               </div>
-              <p className="font-body text-body-md text-light-on-surface-muted max-w-prose">
+              <p className="text-sm text-slate-600">
                 No readings logged yet. Click &ldquo;Add Reading&rdquo; to record your first glucose check.
               </p>
-            </article>
+            </div>
           ) : (
-            <div className="glass-panel rounded-md overflow-x-auto">
+            <div className="card rounded-2xl overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead className="bg-white/45 border-b border-white/80">
                   <tr>
-                    <th className="px-gutter-lg py-3.5 font-label text-label-sm text-light-on-surface-muted uppercase tracking-wider">
-                      Date
-                    </th>
-                    <th className="px-gutter-lg py-3.5 font-label text-label-sm text-light-on-surface-muted uppercase tracking-wider">
-                      Time Slot
-                    </th>
-                    <th className="px-gutter-lg py-3.5 font-label text-label-sm text-light-on-surface-muted uppercase tracking-wider">
-                      Value
-                    </th>
-                    <th className="px-gutter-lg py-3.5 font-label text-label-sm text-light-on-surface-muted uppercase tracking-wider text-right">
-                      Actions
-                    </th>
+                    <th className="px-6 py-3.5 text-xs font-semibold text-slate-600 uppercase tracking-wider">Date</th>
+                    <th className="px-6 py-3.5 text-xs font-semibold text-slate-600 uppercase tracking-wider">Time Slot</th>
+                    <th className="px-6 py-3.5 text-xs font-semibold text-slate-600 uppercase tracking-wider">Value</th>
+                    <th className="px-6 py-3.5 text-xs font-semibold text-slate-600 uppercase tracking-wider text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-900/5">
-                  {readings.map((reading, index) => {
-                    const isDeleting = deletingIds.has(reading.id);
-                    return (
-                      <tr
-                        key={reading.id}
-                        style={{ animationDelay: `${Math.min(index * 35, 280)}ms` }}
-                        className={`glass-row ${isDeleting ? 'animate-row-exit' : 'animate-row-in'}`}
-                      >
-                        <td className="px-gutter-lg py-4 font-body text-body-md text-light-on-surface tabular-nums whitespace-nowrap">
-                          {formatDisplayDate(reading.date)}
-                        </td>
-                        <td className="px-gutter-lg py-4">
-                          <span className={getSlotChipClass(reading.time_slot)}>
-                            {reading.time_slot}
-                          </span>
-                        </td>
-                        <td className="px-gutter-lg py-4 font-title text-title-md text-light-on-surface tabular-nums whitespace-nowrap">
-                          {reading.value}{' '}
-                          <span className="font-body text-body-sm text-light-on-surface-muted font-normal">
-                            mg/dl
-                          </span>
-                        </td>
-                        <td className="px-gutter-lg py-4 text-right whitespace-nowrap">
-                          <div className="inline-flex items-center gap-gutter-xs">
-                            <button
-                              type="button"
-                              onClick={() => handleOpenEdit(reading)}
-                              className="px-3 py-1 rounded-sm font-label text-label-md text-teal-800 hover:bg-white/70 transition-colors duration-state-change ease-state-change"
-                            >
-                              Edit
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => handleDelete(reading.id)}
-                              disabled={isDeleting}
-                              className="px-3 py-1 rounded-sm font-label text-label-md text-light-error hover:bg-rose-50/80 transition-colors duration-state-change ease-state-change disabled:opacity-50"
-                            >
-                              Delete
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                    );
-                  })}
+                  {readings.map((reading, index) => (
+                    <tr
+                      key={reading.id}
+                      style={{ animationDelay: `${Math.min(index * 30, 240)}ms` }}
+                      className={`table-row ${removingId === reading.id ? 'row-out' : 'row-in'}`}
+                    >
+                      <td className="px-6 py-4 text-sm text-slate-900 tabular-nums whitespace-nowrap">
+                        {formatDisplayDate(reading.date)}
+                      </td>
+                      <td className="px-6 py-4">
+                        <span className={getBadgeClass(reading.time_slot)}>
+                          {reading.time_slot}
+                        </span>
+                      </td>
+                      <td className="px-6 py-4 font-heading text-base font-semibold text-slate-900 tabular-nums whitespace-nowrap">
+                        {reading.value}{' '}
+                        <span className="font-body text-xs font-normal text-slate-500">mg/dl</span>
+                      </td>
+                      <td className="px-6 py-4 text-right whitespace-nowrap">
+                        <div className="inline-flex items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={() => openEditForm(reading)}
+                            className="px-3 py-1 rounded-lg text-sm font-semibold text-teal-800 hover:bg-white/70"
+                          >
+                            Edit
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleDelete(reading.id)}
+                            disabled={removingId === reading.id}
+                            className="px-3 py-1 rounded-lg text-sm font-semibold text-red-600 hover:bg-red-50/80 disabled:opacity-50"
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>

@@ -37,17 +37,10 @@ export function getDuplicateSlotMessage(slot) {
   return `You already have ${article} ${slot} reading for this date.`;
 }
 
-export function getSlotChipClass(slot) {
-  switch (slot) {
-    case 'Morning (fasting)':
-      return 'slot-chip slot-morning';
-    case 'After breakfast':
-      return 'slot-chip slot-breakfast';
-    case 'After lunch':
-      return 'slot-chip slot-lunch';
-    case 'After dinner':
-      return 'slot-chip slot-dinner';
-    default:
-      return 'slot-chip slot-lunch';
-  }
+export function getBadgeClass(slot) {
+  if (slot === 'Morning (fasting)') return 'badge badge-morning';
+  if (slot === 'After breakfast') return 'badge badge-breakfast';
+  if (slot === 'After lunch') return 'badge badge-lunch';
+  if (slot === 'After dinner') return 'badge badge-dinner';
+  return 'badge badge-lunch';
 }

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sweety — Blood Glucose Tracker</title>
+    <title>Sweety - Blood Glucose Tracker</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -14,98 +14,21 @@
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
       rel="stylesheet"
     />
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
     <script>
       tailwind.config = {
         theme: {
           extend: {
-            colors: {
-              'crisp-teal': '#0D9488',
-              'aqua-accent': '#06B6D4',
-              'teal-tint': 'rgba(204, 251, 241, 0.6)',
-              'teal-tint-border': 'rgba(13, 148, 136, 0.25)',
-              'soft-red': '#DC2626',
-              'error-surface': 'rgba(254, 242, 242, 0.78)',
-              'error-border': 'rgba(248, 113, 113, 0.4)',
-              'subtle-border': 'rgba(255, 255, 255, 0.65)',
-              'light-primary': '#0F766E',
-              'light-on-primary': '#FFFFFF',
-              'light-primary-container': 'rgba(204, 251, 241, 0.75)',
-              'light-on-primary-container': '#0F514C',
-              'light-surface': '#EBF5F7',
-              'light-on-surface': '#0F172A',
-              'light-surface-card': 'rgba(255, 255, 255, 0.6)',
-              'light-surface-subtle': 'rgba(255, 255, 255, 0.42)',
-              'light-on-surface-muted': '#3B4D63',
-              'light-on-surface-subtle': '#5B6E84',
-              'light-outline': 'rgba(255, 255, 255, 0.75)',
-              'light-outline-strong': 'rgba(15, 23, 42, 0.14)',
-              'light-error': '#DC2626',
-              'light-on-error': '#FFFFFF',
-            },
-            borderRadius: {
-              sm: '8px',
-              DEFAULT: '12px',
-              md: '18px',
-              lg: '24px',
-              full: '9999px',
-            },
-            spacing: {
-              'gutter-xs': '4px',
-              'gutter-sm': '8px',
-              'gutter-md': '16px',
-              'gutter-lg': '24px',
-              'gutter-xl': '32px',
-              section: '40px',
-              'page-margin': '24px',
-            },
             fontFamily: {
-              display: ['"Outfit"', '"Plus Jakarta Sans"', 'sans-serif'],
-              headline: ['"Outfit"', '"Plus Jakarta Sans"', 'sans-serif'],
-              title: ['"Outfit"', '"Plus Jakarta Sans"', 'sans-serif'],
+              heading: ['Outfit', 'sans-serif'],
               body: ['"Plus Jakarta Sans"', 'sans-serif'],
-              label: ['"Plus Jakarta Sans"', 'sans-serif'],
-              stat: ['"Outfit"', '"Plus Jakarta Sans"', 'sans-serif'],
-            },
-            fontSize: {
-              'display-sm': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
-              'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
-              'headline-md': ['21px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
-              'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
-              'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
-              'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
-              'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
-              'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
-              'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.15px', fontWeight: '600' }],
-              'stat-value': ['32px', { lineHeight: '36px', letterSpacing: '-0.6px', fontWeight: '700' }],
-            },
-            transitionDuration: {
-              'state-change': '180ms',
-              'surface-enter': '280ms',
-            },
-            transitionTimingFunction: {
-              'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
-              'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
             },
           },
         },
       };
     </script>
-    <style>
-      .material-symbols-outlined {
-        display: inline-block;
-        width: 1em;
-        height: 1em;
-        line-height: 1 !important;
-        box-sizing: content-box;
-        overflow: hidden;
-        white-space: nowrap;
-        direction: ltr;
-        vertical-align: middle;
-      }
-    </style>
   </head>
-  <body class="font-body text-light-on-surface antialiased selection:bg-teal-200/70 selection:text-teal-950">
+  <body class="font-body text-slate-900 antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

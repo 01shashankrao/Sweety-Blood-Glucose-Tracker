@@ -4,12 +4,12 @@ import RegisterPage from './pages/RegisterPage';
 import ReadingsPage from './pages/ReadingsPage';
 import ReportsPage from './pages/ReportsPage';
 import ProtectedRoute from './components/ProtectedRoute';
-import AuroraBackground from './components/AuroraBackground';
+import BackgroundBlobs from './components/AuroraBackground';
 
 export default function App() {
   return (
     <div className="relative min-h-screen">
-      <AuroraBackground />
+      <BackgroundBlobs />
       <div className="relative z-10 min-h-screen flex flex-col">
         <Routes>
           <Route path="/login" element={<LoginPage />} />

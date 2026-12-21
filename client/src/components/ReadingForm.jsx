@@ -5,12 +5,7 @@ import {
   getDuplicateSlotMessage,
 } from '../utils/dateHelpers';
 
-export default function ReadingForm({
-  editingReading,
-  existingReadings,
-  onSave,
-  onCancel,
-}) {
+export default function ReadingForm({ editingReading, existingReadings, onSave, onCancel }) {
   const today = getTodayDateString();
   const [date, setDate] = useState(today);
   const [slot, setSlot] = useState(TIME_SLOTS[0]);
@@ -31,28 +26,23 @@ export default function ReadingForm({
     setError('');
   }, [editingReading, today]);
 
-  function validateLocally() {
-    if (!date) {
-      return 'Please select a valid date.';
-    }
-    if (date > today) {
-      return 'Date cannot be in the future.';
-    }
-    if (String(value).trim() === '') {
-      return 'Please enter a glucose value.';
-    }
+  function checkForm() {
+    if (!date) return 'Please select a valid date.';
+    if (date > today) return 'Date cannot be in the future.';
+    if (String(value).trim() === '') return 'Please enter a glucose value.';
+
     const num = Number(value);
     if (!Number.isInteger(num) || num < 40 || num > 600) {
       return 'Value must be between 40 and 600 mg/dl.';
     }
 
-    const sameDayOthers = existingReadings.filter(
-      (r) => r.date === date && (!editingReading || r.id !== editingReading.id)
+    const otherReadings = existingReadings.filter(
+      (item) => item.date === date && (!editingReading || item.id !== editingReading.id)
     );
-    if (sameDayOthers.length >= 4) {
+    if (otherReadings.length >= 4) {
       return 'You can add only 4 readings per day.';
     }
-    if (sameDayOthers.some((r) => r.time_slot === slot)) {
+    if (otherReadings.some((item) => item.time_slot === slot)) {
       return getDuplicateSlotMessage(slot);
     }
 
@@ -61,20 +51,16 @@ export default function ReadingForm({
 
   async function handleSubmit(e) {
     e.preventDefault();
-    const localError = validateLocally();
-    if (localError) {
-      setError(localError);
+    const msg = checkForm();
+    if (msg) {
+      setError(msg);
       return;
     }
 
     setError('');
     setSaving(true);
     try {
-      await onSave({
-        date,
-        time_slot: slot,
-        value: Number(value),
-      });
+      await onSave({ date, time_slot: slot, value: Number(value) });
     } catch (err) {
       setError(err.message);
     } finally {
@@ -83,40 +69,38 @@ export default function ReadingForm({
   }
 
   return (
-    <section aria-labelledby="form-card-title" className="animate-drawer">
-      <article className="glass-panel-strong rounded-md p-gutter-lg flex flex-col gap-gutter-md">
-        <header className="flex items-center justify-between gap-gutter-md">
-          <div className="flex items-center gap-2.5">
-            <span className="w-8 h-8 rounded-sm bg-teal-tint border border-teal-tint-border flex items-center justify-center text-teal-800">
-              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                {editingReading ? 'edit' : 'add_circle'}
-              </span>
+    <div className="slide-down">
+      <div className="card-strong rounded-2xl p-6 flex flex-col gap-4">
+        <div className="flex items-center gap-2.5">
+          <span className="w-8 h-8 rounded-lg bg-teal-100/70 border border-teal-500/20 flex items-center justify-center text-teal-800">
+            <span className="material-symbols-outlined text-lg">
+              {editingReading ? 'edit' : 'add_circle'}
             </span>
-            <h2 id="form-card-title" className="font-headline text-headline-md text-light-on-surface">
-              {editingReading ? 'Edit Reading' : 'Add Reading'}
-            </h2>
-          </div>
-        </header>
+          </span>
+          <h2 className="font-heading text-xl font-semibold text-slate-900">
+            {editingReading ? 'Edit Reading' : 'Add Reading'}
+          </h2>
+        </div>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-gutter-md" noValidate>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
-            <label className="flex flex-col gap-gutter-xs">
-              <span className="font-label text-label-md text-light-on-surface">Date</span>
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <label className="flex flex-col gap-1">
+              <span className="text-sm font-semibold text-slate-800">Date</span>
               <input
                 type="date"
                 max={today}
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="glass-input w-full rounded px-3.5 py-2.5 font-body text-body-md text-light-on-surface tabular-nums"
+                className="input-box w-full rounded-xl px-3.5 py-2.5 text-sm text-slate-900 tabular-nums"
               />
             </label>
 
-            <label className="flex flex-col gap-gutter-xs">
-              <span className="font-label text-label-md text-light-on-surface">Time slot</span>
+            <label className="flex flex-col gap-1">
+              <span className="text-sm font-semibold text-slate-800">Time slot</span>
               <select
                 value={slot}
                 onChange={(e) => setSlot(e.target.value)}
-                className="glass-input w-full rounded px-3.5 py-2.5 font-body text-body-md text-light-on-surface"
+                className="input-box w-full rounded-xl px-3.5 py-2.5 text-sm text-slate-900"
               >
                 {TIME_SLOTS.map((item) => (
                   <option key={item} value={item}>
@@ -126,8 +110,8 @@ export default function ReadingForm({
               </select>
             </label>
 
-            <label className="flex flex-col gap-gutter-xs">
-              <span className="font-label text-label-md text-light-on-surface">Glucose value</span>
+            <label className="flex flex-col gap-1">
+              <span className="text-sm font-semibold text-slate-800">Glucose value</span>
               <div className="relative flex items-center">
                 <input
                   type="number"
@@ -137,9 +121,9 @@ export default function ReadingForm({
                   value={value}
                   onChange={(e) => setValue(e.target.value)}
                   placeholder="40–600"
-                  className="glass-input w-full rounded pl-3.5 pr-14 py-2.5 font-body text-body-md text-light-on-surface tabular-nums placeholder:text-light-on-surface-subtle"
+                  className="input-box w-full rounded-xl pl-3.5 pr-14 py-2.5 text-sm text-slate-900 tabular-nums placeholder:text-slate-400"
                 />
-                <span className="absolute right-3.5 font-label text-label-md text-light-on-surface-muted pointer-events-none">
+                <span className="absolute right-3.5 text-xs font-semibold text-slate-500 pointer-events-none">
                   mg/dl
                 </span>
               </div>
@@ -147,36 +131,30 @@ export default function ReadingForm({
           </div>
 
           {error && (
-            <div
-              key={error}
-              role="alert"
-              className="glass-alert-error flex items-center gap-gutter-sm rounded px-3.5 py-2.5 text-light-error"
-            >
-              <span className="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">
-                error_outline
-              </span>
-              <p className="font-body text-body-sm text-light-error">{error}</p>
+            <div key={error} role="alert" className="alert-error flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-red-600">
+              <span className="material-symbols-outlined text-base shrink-0">error_outline</span>
+              <p className="text-sm">{error}</p>
             </div>
           )}
 
-          <footer className="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+          <div className="flex items-center justify-end gap-2 pt-1">
             <button
               type="button"
               onClick={onCancel}
-              className="glass-btn-secondary inline-flex items-center justify-center px-gutter-md py-2 rounded text-light-on-surface font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crisp-teal"
+              className="btn-secondary px-4 py-2 rounded-xl text-sm font-semibold text-slate-800"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="glass-btn-primary inline-flex items-center justify-center px-gutter-lg py-2 rounded font-label text-label-lg disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crisp-teal"
+              className="btn-primary px-6 py-2 rounded-xl text-sm font-semibold disabled:opacity-60"
             >
               {saving ? 'Saving...' : 'Save'}
             </button>
-          </footer>
+          </div>
         </form>
-      </article>
-    </section>
+      </div>
+    </div>
   );
 }
