@@ -1,5 +1,6 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { clearAuth, getStoredUser } from '../api';
+import Logo from './Logo';
 
 export default function Navbar() {
   const location = useLocation();
@@ -8,6 +9,7 @@ export default function Navbar() {
 
   const isReadings = location.pathname === '/readings';
   const isReports = location.pathname === '/reports';
+  const activeIndex = isReports ? 1 : 0;
 
   function handleLogout() {
     clearAuth();
@@ -15,28 +17,34 @@ export default function Navbar() {
   }
 
   return (
-    <header className="bg-light-surface-card border-b border-light-outline sticky top-0 z-20">
+    <header className="glass-nav sticky top-0 z-20">
       <div className="max-w-5xl mx-auto px-gutter-lg sm:px-gutter-xl py-3 flex flex-wrap items-center justify-between gap-gutter-md">
         <Link
           to="/readings"
-          className="flex items-center gap-gutter-sm text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crisp-teal rounded"
+          className="logo-link flex items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crisp-teal"
         >
-          <span className="w-8 h-8 rounded bg-teal-tint border border-teal-tint-border flex items-center justify-center text-crisp-teal">
-            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-              water_drop
-            </span>
-          </span>
-          <span className="font-headline text-title-md text-light-on-surface">Sweety</span>
+          <Logo size="md" />
         </Link>
 
-        <nav aria-label="Primary navigation" className="flex items-center gap-gutter-xs">
+        <nav
+          aria-label="Primary navigation"
+          className="glass-segmented grid-cols-2 p-1 rounded-sm"
+        >
+          <span
+            aria-hidden="true"
+            className="glass-segmented-indicator"
+            style={{
+              width: 'calc(50% - 4px)',
+              transform: `translateX(${activeIndex * 100}%)`,
+            }}
+          />
           <Link
             to="/readings"
             aria-current={isReadings ? 'page' : undefined}
-            className={`px-gutter-md py-2 rounded font-label text-label-lg transition-colors duration-state-change ease-state-change ${
+            className={`relative z-10 px-gutter-md py-1.5 rounded-sm font-label text-label-md text-center transition-colors duration-state-change ease-state-change ${
               isReadings
-                ? 'bg-teal-tint text-light-on-primary-container'
-                : 'text-light-on-surface-muted hover:text-light-on-surface hover:bg-light-surface-subtle'
+                ? 'text-teal-900'
+                : 'text-light-on-surface-muted hover:text-light-on-surface'
             }`}
           >
             Readings
@@ -44,26 +52,27 @@ export default function Navbar() {
           <Link
             to="/reports"
             aria-current={isReports ? 'page' : undefined}
-            className={`px-gutter-md py-2 rounded font-label text-label-lg transition-colors duration-state-change ease-state-change ${
+            className={`relative z-10 px-gutter-md py-1.5 rounded-sm font-label text-label-md text-center transition-colors duration-state-change ease-state-change ${
               isReports
-                ? 'bg-teal-tint text-light-on-primary-container'
-                : 'text-light-on-surface-muted hover:text-light-on-surface hover:bg-light-surface-subtle'
+                ? 'text-teal-900'
+                : 'text-light-on-surface-muted hover:text-light-on-surface'
             }`}
           >
             Reports
           </Link>
         </nav>
 
-        <div className="flex items-center gap-gutter-md">
+        <div className="flex items-center gap-gutter-sm">
           {user?.name && (
-            <span className="font-label text-label-md text-light-on-surface-muted hidden sm:inline">
+            <span className="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/55 border border-white/80 font-label text-label-sm text-light-on-surface-muted">
+              <span className="w-2 h-2 rounded-full bg-teal-500 shadow-[0_0_8px_rgba(20,184,166,0.7)]" aria-hidden="true" />
               {user.name}
             </span>
           )}
           <button
             type="button"
             onClick={handleLogout}
-            className="inline-flex items-center justify-center px-3 py-1.5 rounded bg-light-surface-card text-light-on-surface border border-light-outline-strong font-label text-label-md hover:bg-light-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crisp-teal transition-colors duration-state-change ease-state-change"
+            className="glass-btn-secondary inline-flex items-center justify-center px-3.5 py-1.5 rounded-sm text-light-on-surface font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crisp-teal"
           >
             Log out
           </button>

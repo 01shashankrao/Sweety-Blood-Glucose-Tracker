@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { apiRequest, saveAuth } from '../api';
+import Logo from '../components/Logo';
 
 export default function LoginPage() {
   const navigate = useNavigate();
@@ -34,19 +35,10 @@ export default function LoginPage() {
 
   return (
     <main className="min-h-screen flex flex-col items-center justify-center px-gutter-lg py-section">
-      <article className="w-full max-w-md bg-light-surface-card border border-light-outline rounded-md p-gutter-xl flex flex-col gap-gutter-lg shadow-sm">
-        <header className="flex flex-col items-center text-center gap-gutter-sm">
-          <div className="w-11 h-11 rounded-md bg-teal-tint border border-teal-tint-border flex items-center justify-center text-crisp-teal">
-            <span className="material-symbols-outlined text-headline-lg" aria-hidden="true">
-              water_drop
-            </span>
-          </div>
-          <div className="flex flex-col gap-gutter-xs">
-            <h1 className="font-headline text-headline-lg text-light-on-surface">Sweety</h1>
-            <p className="font-body text-body-md text-light-on-surface-muted">
-              Blood Glucose Tracker
-            </p>
-          </div>
+      <article className="glass-panel-strong animate-rise w-full max-w-md rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
+        <header className="flex flex-col items-center text-center">
+          <h1 className="sr-only">Sweety — Blood Glucose Tracker</h1>
+          <Logo size="lg" showSubtitle centered />
         </header>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-gutter-md" noValidate>
@@ -59,7 +51,7 @@ export default function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="demo@sweety.app"
-              className="w-full rounded border border-light-outline-strong bg-light-surface-card px-3 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-subtle focus:border-crisp-teal focus:ring-2 focus:ring-crisp-teal/20 focus:outline-none transition-colors duration-state-change ease-state-change"
+              className="glass-input w-full rounded px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-subtle"
             />
           </label>
 
@@ -71,14 +63,15 @@ export default function LoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter your password"
-              className="w-full rounded border border-light-outline-strong bg-light-surface-card px-3 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-subtle focus:border-crisp-teal focus:ring-2 focus:ring-crisp-teal/20 focus:outline-none transition-colors duration-state-change ease-state-change"
+              className="glass-input w-full rounded px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-subtle"
             />
           </label>
 
           {error && (
             <div
+              key={error}
               role="alert"
-              className="flex items-start gap-gutter-sm rounded border border-error-border bg-light-surface-card px-3 py-2.5 text-light-error"
+              className="glass-alert-error flex items-start gap-gutter-sm rounded px-3.5 py-2.5 text-light-error"
             >
               <span className="material-symbols-outlined text-title-md shrink-0 mt-0.5" aria-hidden="true">
                 error_outline
@@ -90,13 +83,13 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crisp-teal transition-colors duration-state-change ease-state-change"
+            className="glass-btn-primary w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded font-label text-label-lg disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crisp-teal"
           >
             {loading ? 'Logging in...' : 'Log in'}
           </button>
         </form>
 
-        <footer className="pt-gutter-sm border-t border-light-outline text-center">
+        <footer className="pt-gutter-sm border-t border-slate-900/10 text-center">
           <p className="font-body text-body-sm text-light-on-surface-muted">
             Don&apos;t have an account?
             <Link to="/register" className="font-label text-label-md text-light-primary hover:underline ml-1">

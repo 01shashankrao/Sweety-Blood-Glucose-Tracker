@@ -83,12 +83,19 @@ export default function ReadingForm({
   }
 
   return (
-    <section aria-labelledby="form-card-title">
-      <article className="bg-light-surface-card border border-light-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+    <section aria-labelledby="form-card-title" className="animate-drawer">
+      <article className="glass-panel-strong rounded-md p-gutter-lg flex flex-col gap-gutter-md">
         <header className="flex items-center justify-between gap-gutter-md">
-          <h2 id="form-card-title" className="font-headline text-title-md text-light-on-surface">
-            {editingReading ? 'Edit Reading' : 'Add Reading'}
-          </h2>
+          <div className="flex items-center gap-2.5">
+            <span className="w-8 h-8 rounded-sm bg-teal-tint border border-teal-tint-border flex items-center justify-center text-teal-800">
+              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                {editingReading ? 'edit' : 'add_circle'}
+              </span>
+            </span>
+            <h2 id="form-card-title" className="font-headline text-headline-md text-light-on-surface">
+              {editingReading ? 'Edit Reading' : 'Add Reading'}
+            </h2>
+          </div>
         </header>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-gutter-md" noValidate>
@@ -100,7 +107,7 @@ export default function ReadingForm({
                 max={today}
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full rounded border border-light-outline-strong bg-light-surface-card px-3 py-2 font-body text-body-md text-light-on-surface tabular-nums focus:border-crisp-teal focus:ring-2 focus:ring-crisp-teal/20 focus:outline-none transition-colors duration-state-change ease-state-change"
+                className="glass-input w-full rounded px-3.5 py-2.5 font-body text-body-md text-light-on-surface tabular-nums"
               />
             </label>
 
@@ -109,7 +116,7 @@ export default function ReadingForm({
               <select
                 value={slot}
                 onChange={(e) => setSlot(e.target.value)}
-                className="w-full rounded border border-light-outline-strong bg-light-surface-card px-3 py-2 font-body text-body-md text-light-on-surface focus:border-crisp-teal focus:ring-2 focus:ring-crisp-teal/20 focus:outline-none transition-colors duration-state-change ease-state-change"
+                className="glass-input w-full rounded px-3.5 py-2.5 font-body text-body-md text-light-on-surface"
               >
                 {TIME_SLOTS.map((item) => (
                   <option key={item} value={item}>
@@ -130,9 +137,9 @@ export default function ReadingForm({
                   value={value}
                   onChange={(e) => setValue(e.target.value)}
                   placeholder="40–600"
-                  className="w-full rounded border border-light-outline-strong bg-light-surface-card pl-3 pr-14 py-2 font-body text-body-md text-light-on-surface tabular-nums placeholder:text-light-on-surface-subtle focus:border-crisp-teal focus:ring-2 focus:ring-crisp-teal/20 focus:outline-none transition-colors duration-state-change ease-state-change"
+                  className="glass-input w-full rounded pl-3.5 pr-14 py-2.5 font-body text-body-md text-light-on-surface tabular-nums placeholder:text-light-on-surface-subtle"
                 />
-                <span className="absolute right-3 font-label text-label-md text-light-on-surface-muted pointer-events-none">
+                <span className="absolute right-3.5 font-label text-label-md text-light-on-surface-muted pointer-events-none">
                   mg/dl
                 </span>
               </div>
@@ -141,8 +148,9 @@ export default function ReadingForm({
 
           {error && (
             <div
+              key={error}
               role="alert"
-              className="flex items-center gap-gutter-sm rounded border border-error-border bg-light-surface-card px-3 py-2 text-light-error"
+              className="glass-alert-error flex items-center gap-gutter-sm rounded px-3.5 py-2.5 text-light-error"
             >
               <span className="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">
                 error_outline
@@ -155,14 +163,14 @@ export default function ReadingForm({
             <button
               type="button"
               onClick={onCancel}
-              className="inline-flex items-center justify-center px-gutter-md py-2 rounded bg-light-surface-card text-light-on-surface border border-light-outline-strong font-label text-label-lg hover:bg-light-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crisp-teal transition-colors duration-state-change ease-state-change"
+              className="glass-btn-secondary inline-flex items-center justify-center px-gutter-md py-2 rounded text-light-on-surface font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crisp-teal"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center justify-center px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crisp-teal transition-colors duration-state-change ease-state-change"
+              className="glass-btn-primary inline-flex items-center justify-center px-gutter-lg py-2 rounded font-label text-label-lg disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crisp-teal"
             >
               {saving ? 'Saving...' : 'Save'}
             </button>
