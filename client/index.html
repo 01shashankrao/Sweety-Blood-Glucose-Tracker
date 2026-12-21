@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sweety — Blood Glucose Tracker</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'crisp-teal': '#0D9488',
+              'teal-tint': '#F0FDFA',
+              'teal-tint-border': '#99F6E4',
+              'soft-red': '#DC2626',
+              'error-surface': '#FEF2F2',
+              'error-border': '#FECACA',
+              'subtle-border': '#E2E8F0',
+              'light-primary': '#0F766E',
+              'light-on-primary': '#FFFFFF',
+              'light-primary-container': '#CCFBF1',
+              'light-on-primary-container': '#134E4A',
+              'light-surface': '#F8FAFC',
+              'light-on-surface': '#0F172A',
+              'light-surface-card': '#FFFFFF',
+              'light-surface-subtle': '#F1F5F9',
+              'light-on-surface-muted': '#475569',
+              'light-on-surface-subtle': '#627188',
+              'light-outline': '#E2E8F0',
+              'light-outline-strong': '#CBD5E1',
+              'light-error': '#DC2626',
+              'light-on-error': '#FFFFFF',
+            },
+            borderRadius: {
+              sm: '6px',
+              DEFAULT: '8px',
+              md: '12px',
+              lg: '16px',
+              full: '9999px',
+            },
+            spacing: {
+              'gutter-xs': '4px',
+              'gutter-sm': '8px',
+              'gutter-md': '16px',
+              'gutter-lg': '24px',
+              'gutter-xl': '32px',
+              section: '40px',
+              'page-margin': '24px',
+            },
+            fontFamily: {
+              display: ['"Inter"', 'sans-serif'],
+              headline: ['"Inter"', 'sans-serif'],
+              title: ['"Inter"', 'sans-serif'],
+              body: ['"Inter"', 'sans-serif'],
+              label: ['"Inter"', 'sans-serif'],
+              stat: ['"Inter"', 'sans-serif'],
+            },
+            fontSize: {
+              'display-sm': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+              'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+              'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+              'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+              'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+              'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+              'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+              'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+              'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+              'stat-value': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+            },
+            transitionDuration: {
+              'state-change': '150ms',
+              'surface-enter': '200ms',
+            },
+            transitionTimingFunction: {
+              'state-change': 'ease-out',
+              'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            },
+          },
+        },
+      };
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+    </style>
+  </head>
+  <body class="bg-light-surface text-light-on-surface font-body antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
