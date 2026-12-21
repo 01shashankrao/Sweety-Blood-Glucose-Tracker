@@ -19,7 +19,6 @@ const SLOT_ORDER_DESC = `
   END DESC
 `;
 
-// GET /api/readings
 router.get('/', async (req, res, next) => {
   try {
     const result = await pool.query(
@@ -38,7 +37,6 @@ router.get('/', async (req, res, next) => {
   }
 });
 
-// POST /api/readings
 router.post('/', async (req, res, next) => {
   try {
     const check = validateReadingInput(req.body);
@@ -77,7 +75,6 @@ router.post('/', async (req, res, next) => {
   }
 });
 
-// PUT /api/readings/:id
 router.put('/:id', async (req, res, next) => {
   try {
     const readingId = Number(req.params.id);
@@ -133,7 +130,6 @@ router.put('/:id', async (req, res, next) => {
   }
 });
 
-// DELETE /api/readings/:id
 router.delete('/:id', async (req, res, next) => {
   try {
     const readingId = Number(req.params.id);

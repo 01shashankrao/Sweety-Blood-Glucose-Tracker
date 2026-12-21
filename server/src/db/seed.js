@@ -24,7 +24,6 @@ async function seed() {
 
     const userId = userRes.rows[0].id;
 
-    // Build dynamic dates relative to today so Daily, Month-to-date, and Monthly reports always have data
     const now = new Date();
     const today = formatDate(now);
     const yesterday = formatDate(new Date(now.getFullYear(), now.getMonth(), Math.max(1, now.getDate() - 1)));
@@ -33,18 +32,13 @@ async function seed() {
     const prevMonthEarly = formatDate(new Date(now.getFullYear(), now.getMonth() - 1, 5));
 
     const sampleReadings = [
-      // Today (Daily + Month-to-date)
       [today, 'Morning (fasting)', 109],
       [today, 'After breakfast', 146],
       [today, 'After lunch', 142],
-
-      // Earlier this month (Month-to-date)
       [yesterday, 'Morning (fasting)', 104],
       [yesterday, 'After dinner', 134],
       [earlyMonth, 'Morning (fasting)', 112],
       [earlyMonth, 'After lunch', 155],
-
-      // Previous month (Monthly report)
       [prevMonthMid, 'Morning (fasting)', 98],
       [prevMonthMid, 'After breakfast', 148],
       [prevMonthMid, 'After lunch', 162],

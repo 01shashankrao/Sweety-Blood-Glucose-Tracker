@@ -17,7 +17,6 @@ const SLOT_ORDER_ASC = `
   END ASC
 `;
 
-// GET /api/reports?date=YYYY-MM-DD
 router.get('/', async (req, res, next) => {
   try {
     const selectedDate = req.query.date || getTodayDateString();
