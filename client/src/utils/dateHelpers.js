@@ -36,3 +36,18 @@ export function getDuplicateSlotMessage(slot) {
   const article = slot.startsWith('After') ? 'an' : 'a';
   return `You already have ${article} ${slot} reading for this date.`;
 }
+
+export function getSlotChipClass(slot) {
+  switch (slot) {
+    case 'Morning (fasting)':
+      return 'slot-chip slot-morning';
+    case 'After breakfast':
+      return 'slot-chip slot-breakfast';
+    case 'After lunch':
+      return 'slot-chip slot-lunch';
+    case 'After dinner':
+      return 'slot-chip slot-dinner';
+    default:
+      return 'slot-chip slot-lunch';
+  }
+}
